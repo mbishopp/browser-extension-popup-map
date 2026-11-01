@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Address Hover Map (prototype)",
+  "version": "0.1.0",
+  "description": "Hover a street address on any page to see it on a map, with an optional route from home.",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["https://api.geoapify.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Address Hover Map settings" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["settings.js", "address.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["map.html"], "matches": ["<all_urls>"] }
+  ]
+}

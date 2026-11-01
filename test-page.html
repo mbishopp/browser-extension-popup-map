@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Address test page</title>
+  <style>
+    body { max-width: 720px; margin: 0 auto; padding: 32px 16px; font: 16px/1.6 Georgia, serif; color: #222; background: #fdfcf9; }
+    h2 { font: 600 15px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #888; margin-top: 32px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+    address { font-style: normal; padding: 10px 14px; background: #f2efe8; border-radius: 6px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <h1>Address test page</h1>
+  <p>Hover over each address. A pin should appear at its end; hovering the pin opens the map.</p>
+
+  <h2>Inline in a sentence</h2>
+  <p>The tour starts at 1600 Pennsylvania Ave NW, Washington, DC 20500 and ends at the river.</p>
+  <p>Meet us at 350 Fifth Avenue, New York, NY 10118 at noon, then walk to 1585 Broadway, New York, NY 10036.</p>
+
+  <h2>Split across lines</h2>
+  <address>
+    Willis Tower<br>
+    233 S. Wacker Dr.<br>
+    Chicago, IL 60606
+  </address>
+
+  <h2>Split across table cells</h2>
+  <table>
+    <tr><th>Name</th><th>Street</th><th>City</th></tr>
+    <tr><td>Apple (old campus)</td><td>1 Infinite Loop</td><td>Cupertino, CA 95014</td></tr>
+    <tr><td>Hollywood Sign</td><td>4059 Mt Lee Dr</td><td>Hollywood, CA 90068</td></tr>
+  </table>
+
+  <h2>Should NOT trigger</h2>
+  <p>We have 3 Court dates in May. Turn left after 200 feet on Oak Street and continue.</p>
+
+  <h2>Needs the right-click menu</h2>
+  <p>One World Trade Center, New York, NY 10007 has no house number, so the hover matcher skips it. Select it, right-click, and choose “Show on map”.</p>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Address Hover Map settings</title>
+  <style>
+    :root { --bg: #f6f6f8; --card: #fff; --fg: #1d1d1f; --muted: #6b6b73; --line: #dcdce2; --accent: #d6336c; --ok: #2b8a3e; --error: #c92a2a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #161618; --card: #1f1f22; --fg: #eee; --muted: #a0a0a8; --line: #3a3a3e; --ok: #69db7c; --error: #ff8787; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .lede { color: var(--muted); margin: 0 0 24px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    label.field { display: block; font-weight: 600; margin: 12px 0 4px; }
+    label.field:first-of-type { margin-top: 0; }
+    input[type=text], input[type=password], input[type=number] {
+      width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+      background: var(--bg); color: var(--fg); font: inherit;
+    }
+    input[type=number] { width: 100px; }
+    .row { display: flex; gap: 8px; }
+    .row input { flex: 1; }
+    .hint { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+    .choice { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; font-weight: 400; }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+    .msg { font-size: 13px; margin: 6px 0 0; min-height: 1em; }
+    .msg.ok { color: var(--ok); } .msg.error { color: var(--error); }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Address Hover Map</h1>
+  <p class="lede">Hover over a US street address on any page to see it on a map. If one isn’t detected, select it, right-click, and choose “Show on map”.</p>
+
+  <form id="form">
+    <section>
+      <h2>Geoapify API key</h2>
+      <div class="row">
+        <input type="password" name="apiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <button type="button" class="secondary" id="testKey">Test</button>
+      </div>
+      <p class="msg" id="keyMsg"></p>
+      <p class="hint">Free key at <a href="https://myprojects.geoapify.com/" target="_blank">myprojects.geoapify.com</a> (3,000 lookups/day). Stored in your browser only.</p>
+    </section>
+
+    <section>
+      <h2>Home address</h2>
+      <input type="text" name="homeText" autocomplete="street-address" placeholder="123 Main St, Springfield, IL 62701">
+      <p class="msg" id="homeMsg"></p>
+      <p class="hint">Used only as the starting point for routes. It’s sent to Geoapify when you request a route.</p>
+    </section>
+
+    <section>
+      <h2>Behavior</h2>
+      <label class="field">Open the map when I…</label>
+      <label class="choice"><input type="radio" name="openMode" value="pinHover"> hover over the pin that appears next to an address</label>
+      <label class="choice"><input type="radio" name="openMode" value="pinClick"> click the pin</label>
+      <label class="choice"><input type="radio" name="openMode" value="addressHover"> rest the mouse on the address itself (no pin)</label>
+
+      <label class="field">Close the map…</label>
+      <label class="choice"><input type="radio" name="closeMode" value="x"> only when I click the X</label>
+      <label class="choice"><input type="radio" name="closeMode" value="hoverAway"> when I move the mouse away from it</label>
+
+      <label class="field">Also detect “City, ST” (no street address)…</label>
+      <label class="choice"><input type="radio" name="cityMode" value="listings"> on listing sites: Facebook, Craigslist, OfferUp, Nextdoor</label>
+      <label class="choice"><input type="radio" name="cityMode" value="everywhere"> on every site</label>
+      <label class="choice"><input type="radio" name="cityMode" value="off"> never</label>
+      <p class="hint">City matches are approximate: the pin and any route go to the city center.</p>
+
+      <label class="field" for="viewMiles">Initial map width (miles)</label>
+      <input type="number" id="viewMiles" name="viewMiles" min="1" max="200" step="1">
+    </section>
+
+    <section>
+      <h2>Pro</h2>
+      <label class="choice"><input type="checkbox" name="pro"> Unlock Pro: driving route from home</label>
+      <p class="hint">Prototype stand-in for a real purchase.</p>
+    </section>
+
+    <div class="actions">
+      <button type="submit">Save</button>
+      <span class="msg" id="saveMsg"></span>
+    </div>
+  </form>
+</main>
+<script src="settings.js"></script>
+<script src="geo.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

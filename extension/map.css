@@ -1,0 +1,45 @@
+:root {
+  --bg: #fff;
+  --fg: #1d1d1f;
+  --muted: #6b6b73;
+  --line: #e3e3e8;
+  --accent: #d6336c;
+  --error: #c92a2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1e1e20; --fg: #eee; --muted: #a0a0a8; --line: #3a3a3e; --error: #ff8787; }
+}
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#map { flex: 1; min-height: 0; }
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+#status { flex: 1; min-width: 0; }
+#status.error { color: var(--error); }
+#status .sub { display: block; color: var(--muted); font-size: 12px; }
+#status a { color: inherit; }
+button {
+  flex: none;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+button:disabled { opacity: .6; cursor: progress; }
+.maplibregl-ctrl-group button { width: 32px; height: 32px; }
